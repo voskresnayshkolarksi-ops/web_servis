@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Автосервис «Мотор» — Каталог услуг</title>
+</head>
+<body>
+    <h1>Автосервис «Мотор»</h1>
+    <p>Каталог услуг по ремонту и обслуживанию автомобилей:</p>
+    <ul>
+        {% for code, item in catalog.items() %}
+        <li>
+            <strong>{{ item.name }}</strong> — {{ item.price }} ₽
+            (<a href="{{ url_for('item_detail', code=code) }}">Подробнее</a>)
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
