@@ -1,0 +1,12 @@
+services:
+  vitrina:
+    build: ./vitrina
+    ports:
+      - "20622:5000"
+    restart: unless-stopped
+
+  kalkulyator:
+    build: ./kalkulyator
+    ports:
+      - "20623:8000"
+    restart: unless-stopped
