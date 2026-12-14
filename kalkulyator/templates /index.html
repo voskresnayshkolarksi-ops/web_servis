@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор автосервиса «Мотор»</title>
+</head>
+<body>
+    <h1>Калькулятор стоимости ремонта</h1>
+
+    <form method="post" action="/">
+        <label for="code">Выберите услугу:</label><br>
+        <select name="code" id="code" required>
+            {% for key, val in catalog.items() %}
+            <option value="{{ key }}">{{ val.name }} ({{ val.price }} ₽)</option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label for="quantity">Количество:</label><br>
+        <input type="number" name="quantity" id="quantity" value="1" min="1" required>
+        <br><br>
+
+        <button type="submit">Рассчитать</button>
+    </form>
+
+    {% if error %}
+        <p style="color: red;"><strong>Ошибка:</strong> {{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+        <hr>
+        <h3>Итог расчёта:</h3>
+        <p><strong>Услуга:</strong> {{ result.name }}</p>
+        <p><strong>Количество:</strong> {{ result.quantity }}</p>
+        <p><strong>Сумма:</strong> {{ result.total }} ₽</p>
+    {% endif %}
+</body>
+</html>
